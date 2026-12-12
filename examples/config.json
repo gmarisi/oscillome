@@ -1,0 +1,53 @@
+{
+  "config": {
+    "channel_cell_types": {
+      "CH1": "Astrocytic",
+      "CH2": "Neuronal"
+    },
+    "roi_channels": {},
+    "post_nmda_exclusion": true,
+    "baseline_window_s": 120.0,
+    "baseline_asymmetry": 0.01,
+    "baseline_iterations": 8,
+    "baseline_floor": 1e-08,
+    "max_gap_factor": 3.0,
+    "neuronal": {
+      "min_prominence": 0.005,
+      "min_distance_s": 0.5,
+      "smoothing_s": 0.0
+    },
+    "astrocytic": {
+      "min_prominence": 0.1,
+      "min_distance_s": 2.0,
+      "smoothing_s": 0.5
+    },
+    "neuronal_adaptive_threshold": true,
+    "neuronal_noise_multiplier": 5.0,
+    "nmda_min_amplitude": 0.1,
+    "nmda_min_duration_s": 60.0,
+    "nmda_max_duration_s": 380.0,
+    "nmda_lookback_s": 120.0,
+    "nmda_recovery_fraction": 0.05,
+    "nmda_recovery_hold_s": 5.0
+  },
+  "windows": [
+    {
+      "name": "Baseline",
+      "start": 0,
+      "end": 150,
+      "nmda_exposed": false
+    },
+    {
+      "name": "NMDA",
+      "start": 150,
+      "end": 450,
+      "nmda_exposed": true
+    },
+    {
+      "name": "Washout",
+      "start": 450,
+      "end": 600,
+      "nmda_exposed": false
+    }
+  ]
+}

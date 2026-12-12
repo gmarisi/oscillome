@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oscillome"
+version = "3.0.0"
+description = "Time-windowed neuron and astrocyte calcium peak quantification"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26", "pandas>=2.2", "scipy>=1.11", "matplotlib>=3.8",
+    "streamlit>=1.64", "plotly>=6.0", "pillow>=10.0", "tifffile>=2024.9.20",
+    "roifile>=2024.9.15", "imagecodecs>=2024.9.22",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+oscillome-batch = "main:main"
+
+[tool.setuptools]
+py-modules = ["oscillome", "analysis", "calitrix_client", "config", "io_handler", "main", "plotting", "roi_canvas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

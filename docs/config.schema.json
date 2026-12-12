@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oscillome batch settings",
+  "type": "object",
+  "properties": {
+    "config": {
+      "type": "object",
+      "properties": {
+        "channel_cell_types": {
+          "type": "object",
+          "properties": {
+            "CH1": {
+              "enum": [
+                "Neuronal",
+                "Astrocytic"
+              ]
+            },
+            "CH2": {
+              "enum": [
+                "Neuronal",
+                "Astrocytic"
+              ]
+            }
+          },
+          "required": [
+            "CH1",
+            "CH2"
+          ],
+          "additionalProperties": false,
+          "default": {
+            "CH1": "Astrocytic",
+            "CH2": "Neuronal"
+          }
+        },
+        "roi_channels": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"
+          },
+          "additionalProperties": {
+            "enum": [
+              "CH1",
+              "CH2"
+            ]
+          },
+          "default": {}
+        },
+        "post_nmda_exclusion": {
+          "type": "boolean",
+          "default": true
+        },
+        "baseline_window_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 120.0
+        },
+        "baseline_asymmetry": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 0.5,
+          "default": 0.01
+        },
+        "baseline_iterations": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 8
+        },
+        "baseline_floor": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 1e-08
+        },
+        "max_gap_factor": {
+          "type": "number",
+          "exclusiveMinimum": 1,
+          "default": 3.0
+        },
+        "neuronal": {
+          "$ref": "#/$defs/detection",
+          "default": {
+            "min_prominence": 0.005,
+            "min_distance_s": 0.5,
+            "smoothing_s": 0.0
+          }
+        },
+        "astrocytic": {
+          "$ref": "#/$defs/detection",
+          "default": {
+            "min_prominence": 0.1,
+            "min_distance_s": 2.0,
+            "smoothing_s": 0.5
+          }
+        },
+        "neuronal_adaptive_threshold": {
+          "type": "boolean",
+          "default": true
+        },
+        "neuronal_noise_multiplier": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 5.0
+        },
+        "nmda_min_amplitude": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 0.1
+        },
+        "nmda_min_duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 60.0
+        },
+        "nmda_max_duration_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 380.0
+        },
+        "nmda_lookback_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 120.0
+        },
+        "nmda_recovery_fraction": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 0.5,
+          "default": 0.05
+        },
+        "nmda_recovery_hold_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "default": 5.0
+        }
+      },
+      "additionalProperties": false
+    },
+    "windows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/window"
+      }
+    }
+  },
+  "required": [
+    "windows"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "detection": {
+      "type": "object",
+      "properties": {
+        "min_prominence": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_distance_s": {
+          "type": "number",
+          "minimum": 0
+        },
+        "smoothing_s": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "min_prominence",
+        "min_distance_s",
+        "smoothing_s"
+      ],
+      "additionalProperties": false
+    },
+    "window": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "start": {
+          "type": "number"
+        },
+        "end": {
+          "type": "number"
+        },
+        "nmda_exposed": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "name",
+        "start",
+        "end"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
