@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Oscillome in your research, please cite the accompanying bioRxiv preprint."
+title: "Oscillome"
+version: 3.0.0
+type: software
+authors:
+  - family-names: "Arisi"
+    given-names: "Gabriel"
+    affiliation: "Texas A&M University"
+repository-code: "https://github.com/gmarisi/oscillome"
+url: "https://github.com/gmarisi/oscillome"
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Arisi"
+      given-names: "Gabriel"
+      affiliation: "Texas A&M University"
+  title: "Oscillome: A Unified Python Suite for Epoch-Isolated Quantification of Neuronal and Astrocytic Calcium Dynamics During Pharmacological Challenges"
+  journal: "bioRxiv"
+  year: 2026
+  month: 12
+  doi: "10.64898/2026.12.10.773034"
+  url: "https://www.biorxiv.org/content/10.64898/2026.12.10.773034v1"

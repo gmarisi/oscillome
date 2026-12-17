@@ -4,11 +4,19 @@
   <img src="docs/images/oscillome-logo.png" alt="Oscillome logo with a neuron and calcium-signal wave" width="720">
 </p>
 
+<p align="center">
+  <a href="https://www.biorxiv.org/content/10.64898/2026.12.10.773034v1"><img src="https://img.shields.io/badge/bioRxiv-10.64898%2F2026.12.10.773034-b31b1b.svg" alt="bioRxiv Preprint"></a>
+</p>
+
 **Oscillome** is a Python suite and Streamlit web application for analyzing
 fluorescence dynamics in microscopy recordings. It combines interactive Region
 of Interest (ROI) drawing, batch processing, and numerical quantification of
 neuronal bursts, astrocytic transients, and treatment-associated NMDA responses
 across defined time windows.
+
+The design, algorithms, and validation of Oscillome are described in the
+accompanying bioRxiv preprint:
+[*Oscillome: A Unified Python Suite for Epoch-Isolated Quantification of Neuronal and Astrocytic Calcium Dynamics During Pharmacological Challenges*](https://www.biorxiv.org/content/10.64898/2026.12.10.773034v1).
 
 The web UI, command-line interface (CLI), and Python API use the same analysis
 engine, so channel assignments, detection settings, and metric definitions remain
@@ -247,6 +255,23 @@ buffer for other types. The UI resource cache retains one decoded recording.
 
 These choices reflect scope and compatibility requirements; comparative
 performance has not been benchmarked.
+
+## Citation
+
+If you use Oscillome in your research, please cite the accompanying bioRxiv preprint:
+
+> Arisi, G. (2026). *Oscillome: A Unified Python Suite for Epoch-Isolated Quantification of Neuronal and Astrocytic Calcium Dynamics During Pharmacological Challenges*. bioRxiv. https://doi.org/10.64898/2026.12.10.773034
+
+```bibtex
+@article{arisi2026oscillome,
+  author  = {Arisi, Gabriel},
+  title   = {Oscillome: A Unified Python Suite for Epoch-Isolated Quantification of Neuronal and Astrocytic Calcium Dynamics During Pharmacological Challenges},
+  year    = {2026},
+  journal = {bioRxiv},
+  doi     = {10.64898/2026.12.10.773034},
+  url     = {https://www.biorxiv.org/content/10.64898/2026.12.10.773034v1}
+}
+```
 
 ## Related Work and Citations
 
